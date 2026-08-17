@@ -213,7 +213,7 @@ svg.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fil
 .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 
 .stats-bar { position: relative; border-top: 1px solid rgba(250, 248, 244, 0.1); background: rgba(20, 21, 26, 0.4); backdrop-filter: blur(4px); }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 32px 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 32px 0; }
 .stat-val { font-family: var(--font-serif); font-size: clamp(22px, 3vw, 30px); font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; }
 .stat-lbl { margin-top: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(250, 248, 244, 0.55); }
 
