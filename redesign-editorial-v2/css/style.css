@@ -122,14 +122,16 @@ svg.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fil
 .site-header.is-scrolled .brand-name { color: var(--ink); }
 .site-header.is-scrolled .brand-est { color: rgba(20, 21, 26, 0.5); }
 
-.header-right { display: flex; align-items: center; gap: 24px; }
+.header-right { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); }
+.brand { flex-shrink: 0; }
+.brand-text, .brand-name, .brand-est { white-space: nowrap; }
 
-.main-nav ul { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
-.main-nav a { font-size: 14px; font-weight: 500; color: rgba(250, 248, 244, 0.85); transition: color 0.15s ease; }
+.main-nav ul { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 32px); list-style: none; margin: 0; padding: 0; }
+.main-nav a { font-size: 14px; font-weight: 500; white-space: nowrap; color: rgba(250, 248, 244, 0.85); transition: color 0.15s ease; }
 .site-header.is-scrolled .main-nav a { color: rgba(20, 21, 26, 0.8); }
 .main-nav a:hover { color: var(--gold-dark); }
 
-.phone-link { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(250, 248, 244, 0.85); transition: color 0.15s ease; }
+.phone-link { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 14px; font-weight: 500; color: rgba(250, 248, 244, 0.85); transition: color 0.15s ease; }
 .site-header.is-scrolled .phone-link { color: rgba(20, 21, 26, 0.8); }
 .phone-link:hover { color: var(--gold-dark); }
 
@@ -171,8 +173,10 @@ svg.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fil
 .mobile-nav a { display: block; padding: 14px clamp(24px, 5vw, 40px); font-size: 15px; font-weight: 500; color: var(--ink); border-top: 1px solid rgba(20, 21, 26, 0.08); }
 .mobile-nav .mobile-cta { padding: 8px clamp(24px, 5vw, 40px) 0; }
 
-@media (min-width: 901px) { .mobile-nav { display: none; } }
-@media (max-width: 900px) {
+@media (min-width: 1041px) { .mobile-nav { display: none; } }
+/* Medium desktop widths: drop the header phone number so the menu fits on one line */
+@media (max-width: 1199px) { .header-right .phone-link { display: none; } }
+@media (max-width: 1040px) {
 	.main-nav, .header-right .phone-link, .header-right .lang-toggle { display: none; }
 	.nav-toggle { display: flex; }
 }
@@ -298,6 +302,31 @@ svg.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fil
 	.timeline .dot { left: 7px; top: 2px; transform: none; }
 	.timeline .entry, .timeline li.right .entry { grid-column: 1; text-align: left; }
 }
+
+.history-more { margin-top: 56px; text-align: center; }
+
+/* ---------- Subpage hero (Geschichte) ---------- */
+.page-hero { position: relative; background: var(--ink); color: var(--paper); overflow: hidden; }
+.page-hero .hero-glow { position: absolute; inset: 0; }
+.page-hero-inner { position: relative; padding: 168px 0 80px; }
+.page-hero .eyebrow { color: var(--gold); }
+.page-hero h1 { margin: 20px 0 0; max-width: 820px; font-size: clamp(32px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.page-hero-sub { margin: 24px 0 0; max-width: 620px; font-size: 18px; line-height: 1.65; color: rgba(250, 248, 244, 0.7); }
+
+/* Full history page: light variant of the timeline */
+.history-full { background: var(--paper); color: var(--ink); }
+.history-full .timeline { margin-top: 0; }
+.history-full .timeline::before { background: rgba(20, 21, 26, 0.15); }
+.history-full .timeline .dot { border-color: var(--paper); }
+.history-full .timeline .year { color: var(--gold-dark); }
+.history-full .timeline p { color: rgba(20, 21, 26, 0.65); }
+.history-full .timeline h3 { font-size: 17px; }
+.history-back { margin-top: 64px; text-align: center; }
+
+/* Bulleted acquisitions inside a timeline entry */
+.timeline .entry ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.timeline .entry ul li { display: block; position: static; font-size: 13.5px; line-height: 1.55; color: rgba(250, 248, 244, 0.6); }
+.history-full .timeline .entry ul li { color: rgba(20, 21, 26, 0.65); }
 
 /* ---------- Location ---------- */
 .location { background: var(--paper); padding: 96px 0; }
