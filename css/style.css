@@ -319,6 +319,11 @@ svg.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fil
 .history-full .timeline h3 { font-size: 17px; }
 .history-back { margin-top: 64px; text-align: center; }
 
+/* Bulleted acquisitions inside a timeline entry */
+.timeline .entry ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.timeline .entry ul li { display: block; position: static; font-size: 13.5px; line-height: 1.55; color: rgba(250, 248, 244, 0.6); }
+.history-full .timeline .entry ul li { color: rgba(20, 21, 26, 0.65); }
+
 /* ---------- Location ---------- */
 .location { background: var(--paper); padding: 96px 0; }
 .location .eyebrow { color: var(--gold-dark); }
