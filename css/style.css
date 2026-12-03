@@ -131,13 +131,15 @@ p:last-child { margin-bottom: 0; }
 	font-family: var(--font-serif);
 	font-weight: 600;
 	font-size: 1.1rem;
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 .brand-logo { border-radius: 4px; }
 
 .header-right {
 	display: flex;
 	align-items: center;
-	gap: 28px;
+	gap: clamp(14px, 2vw, 28px);
 }
 
 .lang-switch {
@@ -159,7 +161,7 @@ p:last-child { margin-bottom: 0; }
 
 .main-nav ul {
 	display: flex;
-	gap: 32px;
+	gap: clamp(16px, 2.2vw, 32px);
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -168,6 +170,7 @@ p:last-child { margin-bottom: 0; }
 	text-decoration: none;
 	font-weight: 600;
 	font-size: 0.95rem;
+	white-space: nowrap;
 	color: var(--color-text);
 	position: relative;
 	padding: 4px 0;
@@ -202,7 +205,7 @@ p:last-child { margin-bottom: 0; }
 	transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
 	.header-right { gap: 14px; }
 	.nav-toggle { display: flex; }
 	.main-nav {
@@ -383,3 +386,33 @@ address a:hover { text-decoration: underline; }
 .footer-inner a { text-decoration: none; }
 .footer-inner a:hover { text-decoration: underline; }
 .copyright { color: rgba(255,255,255,0.45); font-size: 0.8rem; margin-top: 6px; }
+
+/* ---------- Geschichte-Seite ---------- */
+.main-nav a[aria-current="page"]::after { right: 0; }
+.history-more { margin-top: 1.6em; }
+
+.page-head { background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); padding: 72px 0 56px; }
+.page-head .eyebrow { color: #8a7500; }
+.page-head h1 { margin-bottom: 0.4em; }
+.page-head .lead { max-width: 640px; color: var(--color-text-muted); font-size: 1.1rem; }
+
+.timeline-full { max-width: 820px; gap: 40px; }
+.timeline-full li { position: relative; padding-left: 28px; font-size: 1rem; }
+.timeline-full li::before {
+	content: "";
+	position: absolute;
+	left: -8px;
+	top: 6px;
+	width: 14px;
+	height: 14px;
+	border-radius: 999px;
+	background: var(--color-brand-yellow);
+	border: 2px solid var(--color-bg);
+}
+.timeline-full .tl-year { display: block; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--color-text); line-height: 1.2; }
+.timeline-full h3 { margin: 2px 0 8px; }
+.timeline-full p { margin: 0; }
+.timeline-full ul { margin: 12px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.timeline-full ul li { padding-left: 0; border-left: 0; font-size: 0.95rem; }
+.timeline-full ul li::before { content: none; }
+.history-back { margin-top: 56px; }
